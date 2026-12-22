@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" />
+  <title>Find Your Laptop Match | Interactive Laptop Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+        colors: { ink: '#080d1b', electric: '#5b8cff', mint: '#83f0d0' },
+        boxShadow: { glow: '0 0 70px rgba(91,140,255,.18)' }
+      }}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: 'DM Sans', sans-serif; background: #080d1b; }
+    h1,h2,h3,.display { font-family: 'Space Grotesk', sans-serif; }
+    .grid-bg { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom,black,transparent 85%); }
+    .glass { background: rgba(16,24,44,.72); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(18px); }
+    .choice { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.035); transition:.2s ease; text-align:left; }
+    .choice:hover { border-color:rgba(131,240,208,.65); background:rgba(131,240,208,.07); transform:translateY(-2px); }
+    .choice.selected { border-color:#83f0d0; background:rgba(131,240,208,.12); box-shadow:0 0 0 1px rgba(131,240,208,.25) inset; }
+    .choice:focus-visible,button:focus-visible { outline:2px solid #83f0d0; outline-offset:3px; }
+    .fade-in { animation:fade .35s ease both; }
+    @keyframes fade { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+    .orb { filter:blur(65px); opacity:.3; pointer-events:none; }
+    .progress-fill { transition:width .3s ease; }
+    .laptop-screen { background:linear-gradient(145deg,#172a50,#0d1326 60%,#1b3763); }
+    .hidden-view { display:none!important; }
+  </style>
+</head>
+<body class="text-white min-h-screen overflow-x-hidden">
+  <div class="fixed inset-0 grid-bg pointer-events-none"></div>
+  <div class="orb fixed -top-28 -left-24 w-96 h-96 rounded-full bg-blue-600"></div>
+  <div class="orb fixed top-1/3 -right-32 w-96 h-96 rounded-full bg-cyan-400"></div>
+
+  <header class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3" aria-label="Laptop Match home">
+      <div class="w-10 h-10 rounded-xl bg-white text-slate-950 grid place-items-center font-black text-lg">L</div>
+      <div class="leading-tight"><div class="font-bold tracking-wide">LAPTOP<span class="text-mint">MATCH</span></div><div class="text-[10px] text-slate-400 tracking-[.22em] uppercase">The personality-powered finder</div></div>
+    </a>
+    <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Interactive demo experience</div>
+    <a href="#how" class="text-sm text-slate-300 hover:text-white">How it works <span class="text-mint">↗</span></a>
+  </header>
+
+  <main class="relative z-10">
+    <section id="hero" class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-20 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center">
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 rounded-full border border-mint/20 bg-mint/5 px-3 py-1.5 text-xs text-mint mb-7"><span>✦</span> NOT ANOTHER BORING SPEC SHEET</div>
+        <h1 class="display text-5xl sm:text-6xl xl:text-7xl font-bold leading-[1.02] tracking-tight">Your laptop should <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint to-blue-400">get you.</span></h1>
+        <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-xl leading-relaxed">Late-night gamer? 37 tabs open? Creative genius with 2% battery? Take a quick vibe check and find a laptop that fits your world.</p>
+        <div class="mt-9 flex flex-col sm:flex-row gap-3">
+          <button onclick="showMode()" class="rounded-xl bg-mint text-slate-950 px-7 py-4 font-extrabold hover:bg-white transition shadow-[0_10px_40px_rgba(131,240,208,.18)]">Find my laptop <span class="ml-2">→</span></button>
+          <a href="#how" class="rounded-xl border border-white/15 px-7 py-4 font-semibold text-center hover:bg-white/5 transition">How it works</a>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400"><span>✓ Takes about 60 seconds</span><span>✓ No tech degree required</span><span>✓ Made around your needs</span></div>
+      </div>
+      <div class="relative max-w-xl mx-auto w-full fade-in">
+        <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-mint/10 blur-2xl"></div>
+        <div class="relative glass rounded-[2rem] p-5 sm:p-7 shadow-glow">
+          <div class="flex justify-between items-center mb-6"><div class="text-xs tracking-[.2em] text-slate-400 uppercase">Your next upgrade</div><div class="text-xs rounded-full bg-white/5 px-3 py-1 text-mint">01 / 03</div></div>
+          <div class="laptop-screen rounded-2xl p-5 sm:p-8 border border-blue-300/20 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full border border-blue-300/20"></div>
+            <div class="absolute -right-2 -top-2 w-28 h-28 rounded-full border border-blue-300/20"></div>
+            <div class="relative">
+              <div class="text-xs text-blue-200 tracking-[.25em] uppercase">Built for your kind of busy</div>
+              <div class="mt-3 text-3xl sm:text-4xl display font-bold">Big ideas.<br><span class="text-mint">Zero lag energy.</span></div>
+              <div class="mt-7 w-full max-w-sm mx-auto">
+                <div class="h-36 sm:h-44 rounded-t-xl border-[5px] border-slate-500 bg-slate-950 p-2 shadow-2xl">
+                  <div class="h-full rounded bg-gradient-to-br from-blue-500/40 via-indigo-500/20 to-cyan-300/20 grid place-items-center">
+                    <div class="text-center"><div class="text-4xl">✦</div><div class="text-[10px] tracking-[.3em] mt-2 text-blue-100">FIND YOUR FLOW</div></div>
+                  </div>
+                </div>
+                <div class="h-3 bg-gradient-to-b from-slate-300 to-slate-500 rounded-b-[50%] mx-[-5%] shadow-lg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="rounded-xl bg-white/5 p-3"><div class="text-mint text-lg">⚡</div><div class="text-xs text-slate-300 mt-1">Your speed</div></div>
+            <div class="rounded-xl bg-white/5 p-3"><div class="text-mint text-lg">🎯</div><div class="text-xs text-slate-300 mt-1">Your purpose</div></div>
+            <div class="rounded-xl bg-white/5 p-3"><div class="text-mint text-lg">🧠</div><div class="text-xs text-slate-300 mt-1">Your match</div></div>
+          </div>
+        </div>
+        <div class="absolute -left-5 sm:-left-10 top-1/3 glass rounded-xl px-4 py-3 rotate-[-5deg]"><div class="text-[10px] text-slate-400">YOUR VIBE</div><div class="font-bold text-mint text-sm">Power user ✦</div></div>
+        <div class="absolute -right-2 sm:-right-8 bottom-10 glass rounded-xl px-4 py-3 rotate-[4deg]"><div class="text-[10px] text-slate-400">TIME TO MATCH</div><div class="font-bold text-sm">~ 60 seconds</div></div>
+      </div>
+    </section>
+
+    <section id="mode" class="hidden-view max-w-5xl mx-auto px-5 sm:px-8 pb-24">
+      <div class="text-center mb-9"><div class="text-mint text-xs tracking-[.25em] uppercase font-bold">Choose your experience</div><h2 class="display text-3xl sm:text-4xl font-bold mt-3">How do you want to find your match?</h2><p class="text-slate-400 mt-3">Same destination. Two different ways to get there.</p></div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <button onclick="startQuiz('ai')" class="glass rounded-3xl p-7 text-left hover:border-mint/50 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-blue-400/10 text-2xl grid place-items-center">✦</div>
+          <div class="mt-6 flex items-center gap-2"><h3 class="text-2xl font-bold">AI vibe check</h3><span class="text-[10px] bg-blue-400/15 text-blue-200 rounded-full px-2 py-1">DYNAMIC</span></div>
+          <p class="text-slate-400 mt-3 leading-relaxed">A more conversational route. Questions are selected from a varied pool, so each visit can feel a little different.</p>
+          <div class="mt-6 text-mint font-bold">Start the vibe check <span class="inline-block group-hover:translate-x-1 transition">→</span></div>
+        </button>
+        <button onclick="startQuiz('manual')" class="glass rounded-3xl p-7 text-left hover:border-mint/50 transition group">
+          <div class="w-12 h-12 rounded-2xl bg-mint/10 text-2xl grid place-items-center">☷</div>
+          <div class="mt-6 flex items-center gap-2"><h3 class="text-2xl font-bold">Quick & direct</h3><span class="text-[10px] bg-mint/10 text-mint rounded-full px-2 py-1">MANUAL</span></div>
+          <p class="text-slate-400 mt-3 leading-relaxed">Skip the banter. Tell us your budget, preferred specs and main use through straightforward questions.</p>
+          <div class="mt-6 text-mint font-bold">Start quick quiz <span class="inline-block group-hover:translate-x-1 transition">→</span></div>
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-500 mt-6">Prototype note: AI mode currently simulates dynamic question selection in the browser. Connect an AI API later for live generated conversations.</p>
+    </section>
+
+    <section id="quiz" class="hidden-view max-w-3xl mx-auto px-5 sm:px-8 pb-24">
+      <div class="flex items-center justify-between mb-5"><button onclick="backToModes()" class="text-sm text-slate-400 hover:text-white">← Change mode</button><span id="modeLabel" class="text-xs text-mint uppercase tracking-widest">AI vibe check</span></div>
+      <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div id="progress" class="progress-fill h-full bg-gradient-to-r from-mint to-blue-400 rounded-full" style="width:0%"></div></div>
+      <div class="flex justify-between text-xs text-slate-500 mt-2 mb-7"><span id="stepText">Question 1 of 5</span><span id="progressPercent">0%</span></div>
+      <div class="glass rounded-3xl p-6 sm:p-10 fade-in" id="questionCard">
+        <div id="questionTag" class="text-xs tracking-[.2em] text-mint uppercase mb-4">THE REALITY CHECK</div>
+        <h2 id="questionTitle" class="display text-2xl sm:text-3xl font-bold leading-tight">Loading question...</h2>
+        <p id="questionHint" class="text-slate-400 text-sm mt-3"></p>
+        <div id="options" class="grid sm:grid-cols-2 gap-3 mt-8"></div>
+        <div class="mt-8 flex items-center justify-between gap-4"><button id="backQuestion" onclick="prevQuestion()" class="text-sm text-slate-400 hover:text-white invisible">← Back</button><button id="nextQuestion" onclick="nextQuestion()" disabled class="rounded-xl bg-mint text-slate-950 px-6 py-3 font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white transition">Continue →</button></div>
+      </div>
+    </section>
+
+    <section id="result" class="hidden-view max-w-5xl mx-auto px-5 sm:px-8 pb-24">
+      <div class="text-center mb-8"><div class="text-mint text-xs tracking-[.25em] uppercase font-bold">Your results are in</div><h2 class="display text-3xl sm:text-5xl font-bold mt-3">Okay, we see your vibe.</h2><p class="text-slate-400 mt-3">Here’s a starting point based on the answers you gave.</p></div>
+      <div class="glass rounded-3xl overflow-hidden grid md:grid-cols-[1fr_1fr]">
+        <div class="laptop-screen p-7 sm:p-10 flex flex-col justify-between min-h-[330px]">
+          <div><div class="text-xs text-blue-200 tracking-[.2em] uppercase">Your laptop personality</div><div id="persona" class="display text-3xl sm:text-4xl font-bold mt-3">The Everyday Achiever</div><p id="personaLine" class="text-blue-100/70 mt-3">You want smooth performance without the drama.</p></div>
+          <div class="mt-10">
+            <div class="h-36 max-w-xs mx-auto">
+              <div class="h-32 rounded-t-xl border-[5px] border-slate-500 bg-slate-950 p-2"><div class="h-full rounded bg-gradient-to-br from-cyan-400/30 via-blue-500/30 to-indigo-500/40 grid place-items-center"><div class="text-5xl">✦</div></div></div>
+              <div class="h-3 bg-gradient-to-b from-slate-300 to-slate-500 rounded-b-[50%] mx-[-5%]"></div>
+            </div>
+            <div class="text-center text-[10px] text-blue-200/60 mt-3">PRODUCT VISUAL PLACEHOLDER</div>
+          </div>
+        </div>
+        <div class="p-7 sm:p-10">
+          <div class="text-xs tracking-[.2em] text-mint uppercase">Your suggested direction</div>
+          <h3 id="productName" class="display text-2xl font-bold mt-3">HP Pavilion Series</h3>
+          <p id="productDesc" class="text-slate-300 mt-3 leading-relaxed">A balanced everyday laptop direction for study, work and entertainment.</p>
+          <div id="specChips" class="flex flex-wrap gap-2 mt-5"></div>
+          <div class="border-t border-white/10 mt-7 pt-6">
+            <div class="text-sm font-bold">Why this could fit</div><p id="whyText" class="text-sm text-slate-400 mt-2 leading-relaxed"></p>
+          </div>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <button onclick="restartQuiz()" class="rounded-xl bg-mint text-slate-950 px-5 py-3 font-bold hover:bg-white transition">Try another route ↻</button>
+            <button onclick="showLead()" class="rounded-xl border border-white/15 px-5 py-3 font-semibold hover:bg-white/5 transition">Get my result</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-5">Demo recommendation only. Exact model, configuration, price and availability must be verified before publishing.</p>
+        </div>
+      </div>
+      <div id="leadBox" class="hidden-view glass rounded-3xl p-6 sm:p-8 mt-5">
+        <h3 class="text-2xl font-bold">Want to take this match with you?</h3><p class="text-slate-400 text-sm mt-2">This is a demo lead form. Connect a secure backend and privacy notice before collecting real customer information.</p>
+        <form onsubmit="submitLead(event)" class="grid sm:grid-cols-2 gap-3 mt-6">
+          <input id="leadName" required placeholder="Your name" class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-mint">
+          <input id="leadPhone" required type="tel" pattern="[0-9+() -]{8,16}" placeholder="Phone number" class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-mint">
+          <label class="sm:col-span-2 flex gap-2 text-xs text-slate-400 items-start"><input id="consent" type="checkbox" required class="mt-0.5 accent-emerald-300"> I agree to be contacted about this laptop recommendation. (Demo consent)</label>
+          <button class="sm:col-span-2 rounded-xl bg-mint text-slate-950 px-5 py-3 font-bold">Submit demo enquiry</button>
+        </form>
+        <p id="leadMessage" class="text-sm text-mint mt-3"></p>
+      </div>
+    </section>
+
+    <section id="how" class="border-y border-white/5 bg-white/[.02] py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8"><div class="text-center"><div class="text-mint text-xs tracking-[.25em] uppercase font-bold">Simple by design</div><h2 class="display text-3xl sm:text-4xl font-bold mt-3">A better way to find your next laptop.</h2></div>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div><div class="text-3xl">📱</div><h3 class="font-bold text-lg mt-4">01. Scan the QR</h3><p class="text-sm text-slate-400 mt-2 leading-relaxed">Customer lands directly on a mobile-friendly campaign experience.</p></div>
+          <div><div class="text-3xl">🎭</div><h3 class="font-bold text-lg mt-4">02. Answer your way</h3><p class="text-sm text-slate-400 mt-2 leading-relaxed">Choose a playful, dynamic quiz or a quick manual questionnaire.</p></div>
+          <div><div class="text-3xl">💻</div><h3 class="font-bold text-lg mt-4">03. Meet your match</h3><p class="text-sm text-slate-400 mt-2 leading-relaxed">Get a recommendation direction based on your needs and preferences.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-3 justify-between text-xs text-slate-500"><div>© 2026 LaptopMatch Experience · Concept prototype</div><div>Independent concept demo. Not an official HP website or endorsed campaign.</div></footer>
+
+<script>
+const aiPool = [
+  {tag:"THE LATE-NIGHT FILES", title:"It’s 2:47 AM. What’s your laptop doing while you question your life choices?", hint:"Pick the scene that feels a little too familiar.", options:["Running a game and a voice chat 🎮","Compiling code… again 👨‍💻","Rendering a video that says 98% 🎬","Playing one more episode 🍿"], key:"use"},
+  {tag:"TAB MANAGEMENT (OR LACK OF IT)", title:"How many browser tabs are open right now? Be honest.", hint:"Your laptop won't judge. We might.", options:["1–5. I’m organised 😇","6–15. Research mode 🧠","16–30. I need all of them 🫠","30+. This is a lifestyle 🚀"], key:"ram"},
+  {tag:"THE BIGGEST PLOT TWIST", title:"What makes you dramatically close your laptop?", hint:"Choose your current villain.", options:["It freezes when I need it most 🥲","Battery drops faster than my motivation 🔋","It heats up like a tandoor 🔥","Games or apps feel choppy 🎮"], key:"pain"},
+  {tag:"YOUR MAIN CHARACTER ERA", title:"If your laptop had a job title, what would it be?", hint:"This helps us understand the workload.", options:["The Gaming Champion 🏆","The Creative Director 🎨","The Code Machine 💻","The All-Rounder ✨"], key:"use"},
+  {tag:"MONEY TALKS", title:"What budget feels comfortable for your next upgrade?", hint:"No judgement. We’ll work with your range.", options:["Under ₹40,000","₹40,000–₹60,000","₹60,000–₹80,000","₹80,000–₹1,00,000","₹1,00,000+"], key:"budget"},
+  {tag:"POWER CHECK", title:"When it comes to performance, what sounds like you?", hint:"Choose your preferred level, or choose what you know.", options:["Everyday smoothness is enough","A solid Core i5 / Ryzen 5 class","Core i7 / Ryzen 7 class power","Top-tier performance, please","I have no clue. Just make it fast 😅"], key:"cpu"},
+  {tag:"THE CREATOR TEST", title:"What are you most likely to make on your laptop?", hint:"Your apps can be more demanding than your memes.", options:["Documents, decks and spreadsheets 📊","Code, apps and websites 🧑‍💻","Photos, designs and videos 🪄","Games, streams and highlights 🎮"], key:"use"},
+  {tag:"A LITTLE FUTURE-PROOFING", title:"How much multitasking headroom would make you happy?", hint:"Think about how many apps you keep open together.", options:["8GB is okay for my basics","16GB feels like the sweet spot","32GB for heavier projects","64GB or more for serious workloads","Not sure — recommend it for me"], key:"ram"}
+];
+const manualQuestions = [
+  {tag:"YOUR WORKLOAD", title:"What will you mainly use the laptop for?", hint:"Choose the closest match to your everyday use.", options:["Study and everyday tasks","Office and business work","Programming and development","Graphic design and video editing","Gaming","Professional / workstation workloads"], key:"use"},
+  {tag:"PROCESSOR PREFERENCE", title:"Which processor level are you considering?", hint:"If you are unsure, choose the last option.", options:["Intel Core i3 / entry level","Intel Core i5 / mid-range","Intel Core i7 / high performance","Intel Core i9 / enthusiast","AMD Ryzen 3 / entry level","AMD Ryzen 5 / mid-range","AMD Ryzen 7 or 9 / high performance","Not sure — suggest one"], key:"cpu"},
+  {tag:"MEMORY", title:"How much RAM do you need?", hint:"More RAM helps with heavier multitasking and creative workloads.", options:["8GB","16GB","32GB","64GB or more","Not sure"], key:"ram"},
+  {tag:"GRAPHICS", title:"Do you need a dedicated graphics card?", hint:"Useful for many games and GPU-heavy creative workloads.", options:["No, integrated graphics are fine","Yes, entry-level dedicated GPU","Yes, gaming / creator GPU","Not sure"], key:"gpu"},
+  {tag:"YOUR BUDGET", title:"What is your approximate budget?", hint:"Choose the range you would actually consider.", options:["Under ₹40,000","₹40,000–₹60,000","₹60,000–₹80,000","₹80,000–₹1,00,000","₹1,00,000–₹1,50,000","Above ₹1,50,000"], key:"budget"}
+];
+let mode="ai", questions=[], answers={}, index=0;
+const $ = id => document.getElementById(id);
+function hideAll(){["hero","mode","quiz","result"].forEach(id=>$(id).classList.add("hidden-view"));}
+function showMode(){hideAll();$("mode").classList.remove("hidden-view");window.scrollTo({top:0,behavior:"smooth"});}
+function backToModes(){hideAll();$("mode").classList.remove("hidden-view");}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+function startQuiz(which){
+  mode=which; answers={}; index=0;
+  if(which==="ai"){
+    // Demo "AI mode": picks five different questions from a larger bank each run.
+    questions=shuffle(aiPool).slice(0,5);
+    // Keep a budget question in the set so a useful result can be generated.
+    if(!questions.some(q=>q.key==="budget")) questions[4]=aiPool.find(q=>q.key==="budget");
+  } else questions=manualQuestions;
+  hideAll();$("quiz").classList.remove("hidden-view");
+  $("modeLabel").textContent=which==="ai"?"✦ AI vibe check · demo":"☷ Manual mode";
+  renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuestion(){
+  const q=questions[index]; const pct=Math.round(index/questions.length*100);
+  $("progress").style.width=pct+"%";$("progressPercent").textContent=pct+"%";
+  $("stepText").textContent=`Question ${index+1} of ${questions.length}`;
+  $("questionTag").textContent=q.tag;$("questionTitle").textContent=q.title;$("questionHint").textContent=q.hint;
+  $("options").innerHTML="";
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="choice rounded-xl p-4 text-sm font-semibold min-h-[62px] "+(answers[index]===opt?"selected":"");
+    b.textContent=opt;b.onclick=()=>{answers[index]=opt;renderQuestion();};$("options").appendChild(b);
+  });
+  $("backQuestion").classList.toggle("invisible",index===0);
+  $("nextQuestion").disabled=!answers[index];$("nextQuestion").textContent=index===questions.length-1?"Show my match →":"Continue →";
+}
+function nextQuestion(){if(!answers[index])return;if(index<questions.length-1){index++;renderQuestion();}else showResult();}
+function prevQuestion(){if(index>0){index--;renderQuestion();}}
+function getAnswer(key){const qIndex=questions.findIndex(q=>q.key===key);return qIndex<0?"":answers[qIndex]||"";}
+function showResult(){
+  const all=Object.values(answers).join(" ").toLowerCase();
+  const use=(getAnswer("use")+" "+all).toLowerCase(), budget=getAnswer("budget"), cpu=getAnswer("cpu"), ram=getAnswer("ram"), gpu=getAnswer("gpu");
+  let family="HP Pavilion Series", persona="The Everyday Achiever", line="You want smooth performance without the drama.", desc="A balanced everyday laptop direction for study, office work, browsing and entertainment.";
+  if(/gaming|game|champion|stream/.test(use)){family="HP Victus / OMEN Series";persona="The After-Hours Power Player";line="Your idea of ‘one last game’ is never one last game.";desc="Explore performance-focused gaming configurations with suitable graphics, cooling and display options.";}
+  else if(/design|video|creative|render|director/.test(use)){family="HP Envy / Creator-focused Series";persona="The Creative Multitasker";line="You turn ideas into things people can actually see.";desc="Look for a colour-accurate display, capable processor, sufficient memory and graphics suited to your creative apps.";}
+  else if(/code|program|developer/.test(use)){family="HP Pavilion Plus / ProBook Series";persona="The Build-It-Yourself Brain";line="You make things, break things, then make them better.";desc="Prioritise a fast modern processor, 16GB or more RAM, a comfortable keyboard and a good display.";}
+  if(/above ₹1,50,000|₹1,00,000–₹1,50,000|₹1,00,000\+/.test(budget)){if(/gaming|game/.test(use))family="HP OMEN Series";else if(/design|video|creative/.test(use))family="HP ZBook / Creator-focused Series";}
+  const chips=[];
+  if(cpu)chips.push(cpu.replace("Not sure — suggest one","Processor: recommend for me"));
+  if(ram)chips.push(ram);
+  if(gpu)chips.push(gpu);
+  if(budget)chips.push(budget);
+  $("persona").textContent=persona;$("personaLine").textContent=line;$("productName").textContent=family;$("productDesc").textContent=desc;
+  $("specChips").innerHTML=chips.map(x=>`<span class="text-xs rounded-full border border-mint/20 bg-mint/5 text-mint px-3 py-2">${escapeHTML(x)}</span>`).join("");
+  $("whyText").textContent=`Your answers point towards ${family}. We considered your usage${budget?", budget range":""}${cpu?", processor preference":""}${ram?", memory preference":""}. The exact model should be selected after checking current product specifications and availability.`;
+  $("leadBox").classList.add("hidden-view");hideAll();$("result").classList.remove("hidden-view");window.scrollTo({top:0,behavior:"smooth"});
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function restartQuiz(){showMode();}
+function showLead(){$("leadBox").classList.toggle("hidden-view");$("leadBox").scrollIntoView({behavior:"smooth",block:"start"});}
+function submitLead(e){e.preventDefault();$("leadMessage").textContent="Thanks! Demo form submitted locally. No data has been sent or saved.";e.target.reset();}
+</script>
+</body>
+</html>
